@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena FPS — 1v1</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="start-screen">
+    <h1>Arena FPS</h1>
+    <p class="tagline">1v1 • First to 0 HP loses</p>
+    <div class="controls">
+      <h2>Controls</h2>
+      <ul>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> Move forward / backward</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> Turn left / right</li>
+        <li><kbd>Space</kbd> Shoot</li>
+      </ul>
+    </div>
+    <button id="start-btn">Enter Arena</button>
+  </div>
+
+  <div id="game-container" class="hidden">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div class="hud-row">
+        <span class="label">Health</span>
+        <div class="health-bar"><div id="player-health" class="health-fill"></div></div>
+        <span id="player-hp">100</span>
+      </div>
+      <div class="hud-row enemy-row">
+        <span class="label">Enemy</span>
+        <div class="health-bar"><div id="enemy-health" class="health-fill"></div></div>
+        <span id="enemy-hp">100</span>
+      </div>
+      <div id="crosshair"></div>
+    </div>
+  </div>
+
+  <div id="game-over" class="hidden">
+    <h1 id="game-over-title">Game Over</h1>
+    <p id="game-over-message"></p>
+    <button id="restart-btn">Play Again</button>
+  </div>
+
+  <!-- Load Three.js globally, then the game script -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
